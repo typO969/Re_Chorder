@@ -1,0 +1,14 @@
+'REVISED COLORS
+'
+'ITEM		SELECTED		NOT SELECTED
+'---------   -------------   -------------
+'Tone Gd	b:126,91,27		b:248,219,156
+'Tech. Gd	b:255			b:249.162,152
+'Chord C	b:207,106,93	b:125,29,17
+'Key Co		b:205,207,93	b:150,150,46
+'Maj C		b:165			b:100
+'Dim C		b:195			b:130
+'min C		b:225			b:160
+'Perf C		b:255			b:190
+'		
+'SelCell		b:71,89,138

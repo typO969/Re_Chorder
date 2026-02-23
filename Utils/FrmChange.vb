@@ -22,7 +22,8 @@ Public Class FrmChange
 
 		StartPosition = FormStartPosition.Manual
 		Location = New Point(CInt(FrmTMain.Location.X - frmChWidth), FrmTMain.Location.Y)
-		Size = New Size(CInt(frmChWidth), FrmTMain.Height)
+		Size = New Size(CInt(frmChWidth), (CInt(frmChHeight)))
+		'Size = New Size(CInt(frmChWidth), FrmTMain.Height)
 
 		'GroupBox1.Left = 5
 		'GroupBox1.Top = 5
