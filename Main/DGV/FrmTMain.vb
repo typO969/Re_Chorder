@@ -495,11 +495,11 @@ Public Class FrmTMain
 				'frmChng As Integer = 400
 
 				If sizeSmall = 1 Then       'Make it smaller
-						'SMALL - frmTMain:	555 x 788 (*.75) = 416.25 x 591	
-						'				 frmWMain:	971 x 555 (*.75) = 728.25 x 416.25
-						'				 frmChange:	400 x 788 (*.75) = 300 x 591
-						pM = 0.75
-						fplLBLHolder.Left = CInt(hubTHold(0) * pM)
+			'SMALL - frmTMain:	555 x 788 (*.75) = 416.25 x 591	
+			'				 frmWMain:	971 x 555 (*.75) = 728.25 x 416.25
+			'				 frmChange:	400 x 788 (*.75) = 300 x 591
+			pM = 0.75
+			fplLBLHolder.Left = CInt(hubTHold(0) * pM)
 						fplLBLHolder.Top = CInt(hubTHold(1) * pM)
 						rxtHUD1.Width = CInt(hubTHUD1(0) * pM)
 						rxtHUD1.Height = CInt(hubTHUD1(1) * pM)
@@ -509,7 +509,7 @@ Public Class FrmTMain
 						rxtHUD2.Font = New Font("Arial Narrow", appFn.FontSizer(fs_THud2), FontStyle.Regular)
 						frmTWidth = frmTallSm(0)
 						frmTHeight = frmTallSm(1)
-						frmChWidth = frmChng
+                        frmChWidth = CInt(frmChng * pM)
 				ElseIf sizeSmall = 0 Then       'make it larger
 						'LARGE - frmTMain:		540 x 775
 						'				 frmWMain:		984 x 570
@@ -528,8 +528,11 @@ Public Class FrmTMain
 						frmChWidth = frmChng
 				End If
 
+				DgvTall.MinimumSize = New Size(CInt(520 * pM), CInt(713 * pM))
+
 				Size = New Size(CInt(frmTWidth * pM), CInt(frmTHeight * pM))
 				FrmChange.Size = New Size(CInt(frmChWidth), CInt(frmTHeight * pM))
+                FrmChange.Location = New Point(Me.Location.X - FrmChange.Width, Me.Location.Y)
 				DgvTall.ClearSelection()
 				StartPosition = FormStartPosition.CenterScreen
 				CenterToScreen()

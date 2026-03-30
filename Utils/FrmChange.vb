@@ -22,8 +22,7 @@ Public Class FrmChange
 
 		StartPosition = FormStartPosition.Manual
 		Location = New Point(CInt(FrmTMain.Location.X - frmChWidth), FrmTMain.Location.Y)
-		Size = New Size(CInt(frmChWidth), (CInt(frmChHeight)))
-		'Size = New Size(CInt(frmChWidth), FrmTMain.Height)
+		Size = New Size(CInt(frmChWidth), FrmTMain.Height)
 
 		'GroupBox1.Left = 5
 		'GroupBox1.Top = 5
@@ -47,11 +46,8 @@ Public Class FrmChange
 		'txtOutput.Width = GroupBox2.Width - 16
 		'ButChange.Width = GroupBox2.Width - 16
 
-		txtInput.Height = 350
-		txtOutput.Height = 340
-
 		cmbInputKey.Anchor = AnchorStyles.Left Or AnchorStyles.Top Or AnchorStyles.Right
-		txtInput.Anchor = AnchorStyles.Left Or AnchorStyles.Top Or AnchorStyles.Right
+		txtInput.Anchor = AnchorStyles.Left Or AnchorStyles.Top Or AnchorStyles.Right Or AnchorStyles.Bottom
 		cmbOutKey.Anchor = AnchorStyles.Left Or AnchorStyles.Top Or AnchorStyles.Right
 		txtOutput.Anchor = AnchorStyles.Left Or AnchorStyles.Top Or AnchorStyles.Right Or AnchorStyles.Bottom
 		ButChange.Anchor = AnchorStyles.Left Or AnchorStyles.Top Or AnchorStyles.Right
@@ -63,6 +59,9 @@ Public Class FrmChange
 		If cmbOutKey.Items.Count > 0 Then
 			cmbOutKey.SelectedIndex = Math.Min(6, cmbOutKey.Items.Count - 1)
 		End If
+		If cmbNegKey.Items.Count > 0 Then
+			cmbNegKey.SelectedIndex = Math.Min(Math.Max(cmbInputKey.SelectedIndex, 0), cmbNegKey.Items.Count - 1)
+		End If
 
 		' Align AOT once
 		Dim newAOT As Integer = getAOT(Me)
@@ -71,6 +70,16 @@ Public Class FrmChange
 		ElseIf newAOT = 1 Then
 			setAOT(Me, 1)
 		End If
+	End Sub
+
+ Private Sub ButNegative_Click(sender As Object, e As EventArgs) Handles ButNegative.Click
+		If txtNegInput.Text.Trim().Length = 0 Then
+			MsgBox("Error " & appErrs.err_NAME & appErrs.err_CODE.ToString() & ": Nothing to process.")
+			Exit Sub
+		End If
+
+      Dim centerKey As Integer = If(cmbNegKey.SelectedIndex >= 0, cmbNegKey.SelectedIndex, 6)
+		txtNegOutput.Text = transposeFn.NegativeHarmonyText(txtNegInput.Text, centerKey)
 	End Sub
 
 	' FIX: Correct handler wiring to the right combo

@@ -32,17 +32,26 @@ Partial Class FrmChange
         Me.cmbOutKey = New System.Windows.Forms.ComboBox()
         Me.ButChange = New System.Windows.Forms.Button()
         Me.tbpNegs = New System.Windows.Forms.TabPage()
-        Me.comingSoon = New System.Windows.Forms.Label()
+        Me.GroupBox3 = New System.Windows.Forms.GroupBox()
+        Me.txtNegInput = New System.Windows.Forms.TextBox()
+        Me.cmbNegKey = New System.Windows.Forms.ComboBox()
+        Me.GroupBox4 = New System.Windows.Forms.GroupBox()
+        Me.txtNegOutput = New System.Windows.Forms.TextBox()
+        Me.ButNegative = New System.Windows.Forms.Button()
         Me.TabControl1.SuspendLayout()
         Me.tbpTrans.SuspendLayout()
         Me.GroupBox1.SuspendLayout()
         Me.GroupBox2.SuspendLayout()
         Me.tbpNegs.SuspendLayout()
+        Me.GroupBox3.SuspendLayout()
+        Me.GroupBox4.SuspendLayout()
         Me.SuspendLayout()
         '
         'TabControl1
         '
-        Me.TabControl1.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom), System.Windows.Forms.AnchorStyles)
+        Me.TabControl1.Anchor = CType((((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
+            Or System.Windows.Forms.AnchorStyles.Left) _
+            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.TabControl1.Controls.Add(Me.tbpTrans)
         Me.TabControl1.Controls.Add(Me.tbpNegs)
         Me.TabControl1.Font = New System.Drawing.Font("Arial Narrow", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
@@ -71,6 +80,8 @@ Partial Class FrmChange
         'GroupBox1
         '
         Me.GroupBox1.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink
+        Me.GroupBox1.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
+            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.GroupBox1.Controls.Add(Me.txtInput)
         Me.GroupBox1.Controls.Add(Me.cmbInputKey)
         Me.GroupBox1.Font = New System.Drawing.Font("Arial", 12.0!, System.Drawing.FontStyle.Italic)
@@ -94,6 +105,9 @@ Partial Class FrmChange
         Me.txtInput.Name = "txtInput"
         Me.txtInput.ScrollBars = System.Windows.Forms.ScrollBars.Vertical
         Me.txtInput.Size = New System.Drawing.Size(518, 371)
+        Me.txtInput.Anchor = CType((((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
+            Or System.Windows.Forms.AnchorStyles.Left) _
+            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.txtInput.TabIndex = 2
         Me.txtInput.Text = "Input Chords You Want to Change Here...."
         '
@@ -108,6 +122,8 @@ Partial Class FrmChange
         Me.cmbInputKey.MaxDropDownItems = 15
         Me.cmbInputKey.Name = "cmbInputKey"
         Me.cmbInputKey.Size = New System.Drawing.Size(504, 41)
+        Me.cmbInputKey.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
+            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.cmbInputKey.TabIndex = 1
         '
         'GroupBox2
@@ -141,6 +157,9 @@ Partial Class FrmChange
         Me.txtOutput.ReadOnly = True
         Me.txtOutput.ScrollBars = System.Windows.Forms.ScrollBars.Vertical
         Me.txtOutput.Size = New System.Drawing.Size(518, 427)
+        Me.txtOutput.Anchor = CType((((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
+            Or System.Windows.Forms.AnchorStyles.Left) _
+            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.txtOutput.TabIndex = 5
         Me.txtOutput.Text = "Output Chords will Display Here...."
         Me.txtOutput.WordWrap = False
@@ -156,6 +175,8 @@ Partial Class FrmChange
         Me.cmbOutKey.MaxDropDownItems = 15
         Me.cmbOutKey.Name = "cmbOutKey"
         Me.cmbOutKey.Size = New System.Drawing.Size(523, 41)
+        Me.cmbOutKey.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
+            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.cmbOutKey.TabIndex = 3
         '
         'ButChange
@@ -170,13 +191,16 @@ Partial Class FrmChange
         Me.ButChange.Margin = New System.Windows.Forms.Padding(3, 4, 3, 4)
         Me.ButChange.Name = "ButChange"
         Me.ButChange.Size = New System.Drawing.Size(482, 45)
+        Me.ButChange.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
+            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.ButChange.TabIndex = 4
         Me.ButChange.Text = "Transpose Chords"
         Me.ButChange.UseVisualStyleBackColor = False
         '
         'tbpNegs
         '
-        Me.tbpNegs.Controls.Add(Me.comingSoon)
+        Me.tbpNegs.Controls.Add(Me.GroupBox4)
+        Me.tbpNegs.Controls.Add(Me.GroupBox3)
         Me.tbpNegs.Location = New System.Drawing.Point(4, 38)
         Me.tbpNegs.Margin = New System.Windows.Forms.Padding(3, 4, 3, 4)
         Me.tbpNegs.Name = "tbpNegs"
@@ -186,16 +210,109 @@ Partial Class FrmChange
         Me.tbpNegs.Text = "Negative Harmony"
         Me.tbpNegs.UseVisualStyleBackColor = True
         '
-        'comingSoon
+        'GroupBox3
         '
-        Me.comingSoon.AutoSize = True
-        Me.comingSoon.Font = New System.Drawing.Font("Gobold Thin", 18.0!, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.comingSoon.Location = New System.Drawing.Point(32, 156)
-        Me.comingSoon.Name = "comingSoon"
-        Me.comingSoon.Size = New System.Drawing.Size(620, 47)
-        Me.comingSoon.TabIndex = 0
-        Me.comingSoon.Text = "C o m i n g   S o o n e r  o  r  L a t e r . . . "
-        Me.comingSoon.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
+        Me.GroupBox3.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
+            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.GroupBox3.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink
+        Me.GroupBox3.Controls.Add(Me.txtNegInput)
+        Me.GroupBox3.Controls.Add(Me.cmbNegKey)
+        Me.GroupBox3.Font = New System.Drawing.Font("Arial", 12.0!, System.Drawing.FontStyle.Italic)
+        Me.GroupBox3.Location = New System.Drawing.Point(0, 14)
+        Me.GroupBox3.Margin = New System.Windows.Forms.Padding(1)
+        Me.GroupBox3.Name = "GroupBox3"
+        Me.GroupBox3.Padding = New System.Windows.Forms.Padding(1)
+        Me.GroupBox3.Size = New System.Drawing.Size(537, 482)
+        Me.GroupBox3.TabIndex = 12
+        Me.GroupBox3.TabStop = False
+        Me.GroupBox3.Text = "Center Key:"
+        '
+        'txtNegInput
+        '
+        Me.txtNegInput.Anchor = CType((((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
+            Or System.Windows.Forms.AnchorStyles.Left) _
+            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.txtNegInput.BackColor = System.Drawing.Color.FromArgb(CType(CType(235, Byte), Integer), CType(CType(235, Byte), Integer), CType(CType(235, Byte), Integer))
+        Me.txtNegInput.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
+        Me.txtNegInput.Font = New System.Drawing.Font("Arial", 9.0!)
+        Me.txtNegInput.Location = New System.Drawing.Point(12, 97)
+        Me.txtNegInput.Margin = New System.Windows.Forms.Padding(1)
+        Me.txtNegInput.Multiline = True
+        Me.txtNegInput.Name = "txtNegInput"
+        Me.txtNegInput.ScrollBars = System.Windows.Forms.ScrollBars.Vertical
+        Me.txtNegInput.Size = New System.Drawing.Size(518, 371)
+        Me.txtNegInput.TabIndex = 2
+        Me.txtNegInput.Text = "Input Chords for Negative Harmony Here...."
+        '
+        'cmbNegKey
+        '
+        Me.cmbNegKey.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
+            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.cmbNegKey.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
+        Me.cmbNegKey.Font = New System.Drawing.Font("Consolas", 13.875!)
+        Me.cmbNegKey.FormattingEnabled = True
+        Me.cmbNegKey.Items.AddRange(New Object() {"G♭ / E♭m  6♭", "D♭ / B♭m  5♭", "A♭ / Fm   4♭", "E♭ / Cm   3♭", "B♭ / Gm   2♭", "F  / Dm   1♭", "C  / Am   -", "G  / Em   1♯", "D  / Bm   2♯", "A  / F♯m  3♯", "E  / C♯m  4♯", "B  / G♯m  5♯", "F♯ / D♯m  6♯", "C♯ / A#m  7♯"})
+        Me.cmbNegKey.Location = New System.Drawing.Point(12, 42)
+        Me.cmbNegKey.Margin = New System.Windows.Forms.Padding(1)
+        Me.cmbNegKey.MaxDropDownItems = 15
+        Me.cmbNegKey.Name = "cmbNegKey"
+        Me.cmbNegKey.Size = New System.Drawing.Size(504, 41)
+        Me.cmbNegKey.TabIndex = 1
+        '
+        'GroupBox4
+        '
+        Me.GroupBox4.Anchor = CType((((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
+            Or System.Windows.Forms.AnchorStyles.Left) _
+            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.GroupBox4.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink
+        Me.GroupBox4.Controls.Add(Me.txtNegOutput)
+        Me.GroupBox4.Controls.Add(Me.ButNegative)
+        Me.GroupBox4.Font = New System.Drawing.Font("Arial", 12.0!, System.Drawing.FontStyle.Italic)
+        Me.GroupBox4.Location = New System.Drawing.Point(4, 498)
+        Me.GroupBox4.Margin = New System.Windows.Forms.Padding(1)
+        Me.GroupBox4.Name = "GroupBox4"
+        Me.GroupBox4.Padding = New System.Windows.Forms.Padding(1)
+        Me.GroupBox4.Size = New System.Drawing.Size(555, 583)
+        Me.GroupBox4.TabIndex = 13
+        Me.GroupBox4.TabStop = False
+        Me.GroupBox4.Text = "Negative Harmony Output:"
+        '
+        'txtNegOutput
+        '
+        Me.txtNegOutput.Anchor = CType((((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
+            Or System.Windows.Forms.AnchorStyles.Left) _
+            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.txtNegOutput.BackColor = System.Drawing.Color.FromArgb(CType(CType(224, Byte), Integer), CType(CType(224, Byte), Integer), CType(CType(224, Byte), Integer))
+        Me.txtNegOutput.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
+        Me.txtNegOutput.Font = New System.Drawing.Font("Arial", 9.0!)
+        Me.txtNegOutput.Location = New System.Drawing.Point(10, 95)
+        Me.txtNegOutput.Margin = New System.Windows.Forms.Padding(1)
+        Me.txtNegOutput.Multiline = True
+        Me.txtNegOutput.Name = "txtNegOutput"
+        Me.txtNegOutput.ReadOnly = True
+        Me.txtNegOutput.ScrollBars = System.Windows.Forms.ScrollBars.Vertical
+        Me.txtNegOutput.Size = New System.Drawing.Size(518, 474)
+        Me.txtNegOutput.TabIndex = 5
+        Me.txtNegOutput.Text = "Output Chords will Display Here...."
+        Me.txtNegOutput.WordWrap = False
+        '
+        'ButNegative
+        '
+        Me.ButNegative.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
+            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.ButNegative.BackColor = System.Drawing.SystemColors.ButtonFace
+        Me.ButNegative.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(CType(CType(0, Byte), Integer), CType(CType(0, Byte), Integer), CType(CType(64, Byte), Integer))
+        Me.ButNegative.FlatAppearance.BorderSize = 2
+        Me.ButNegative.FlatAppearance.MouseDownBackColor = System.Drawing.Color.Black
+        Me.ButNegative.FlatAppearance.MouseOverBackColor = System.Drawing.Color.White
+        Me.ButNegative.Font = New System.Drawing.Font("HelveticaNeueLT Std Med Ext", 14.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.ButNegative.Location = New System.Drawing.Point(29, 37)
+        Me.ButNegative.Margin = New System.Windows.Forms.Padding(3, 4, 3, 4)
+        Me.ButNegative.Name = "ButNegative"
+        Me.ButNegative.Size = New System.Drawing.Size(482, 45)
+        Me.ButNegative.TabIndex = 4
+        Me.ButNegative.Text = "Calculate Negative Harmony"
+        Me.ButNegative.UseVisualStyleBackColor = False
         '
         'FrmChange
         '
@@ -222,7 +339,10 @@ Partial Class FrmChange
         Me.GroupBox2.ResumeLayout(False)
         Me.GroupBox2.PerformLayout()
         Me.tbpNegs.ResumeLayout(False)
-        Me.tbpNegs.PerformLayout()
+        Me.GroupBox3.ResumeLayout(False)
+        Me.GroupBox3.PerformLayout()
+        Me.GroupBox4.ResumeLayout(False)
+        Me.GroupBox4.PerformLayout()
         Me.ResumeLayout(False)
 
     End Sub
@@ -237,5 +357,10 @@ Partial Class FrmChange
 	Friend WithEvents cmbOutKey As ComboBox
 	Friend WithEvents ButChange As Button
 	Friend WithEvents tbpNegs As TabPage
-	Friend WithEvents comingSoon As Label
+   Friend WithEvents GroupBox3 As GroupBox
+    Friend WithEvents txtNegInput As TextBox
+    Friend WithEvents cmbNegKey As ComboBox
+    Friend WithEvents GroupBox4 As GroupBox
+    Friend WithEvents txtNegOutput As TextBox
+    Friend WithEvents ButNegative As Button
 End Class

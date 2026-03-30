@@ -4,9 +4,28 @@ Imports reChording.World.Vars.vMain
 Imports reChording.World.Vars.vTrans
 Imports reChording.World.Vars.vErrors
 Imports reChording.Theory.keyClass
+Imports System.Text.RegularExpressions
 
 Namespace Transpose
 	Friend Class Functions
+
+		Private Shared ReadOnly noteToPitch As New Dictionary(Of String, Integer)(StringComparer.OrdinalIgnoreCase) From {
+			{"C", 0}, {"B#", 0},
+			{"C#", 1}, {"Db", 1},
+			{"D", 2},
+			{"D#", 3}, {"Eb", 3},
+			{"E", 4}, {"Fb", 4},
+			{"F", 5}, {"E#", 5},
+			{"F#", 6}, {"Gb", 6},
+			{"G", 7},
+			{"G#", 8}, {"Ab", 8},
+			{"A", 9},
+			{"A#", 10}, {"Bb", 10},
+			{"B", 11}, {"Cb", 11}
+		}
+
+		Private Shared ReadOnly sharpPitchNames As String() = {"C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"}
+		Private Shared ReadOnly flatPitchNames As String() = {"C", "Db", "D", "Eb", "E", "F", "Gb", "G", "Ab", "A", "Bb", "B"}
 
 		Public Function FontSizer(fSize As Integer) As Integer
 			If fSize < 7 Then
@@ -32,6 +51,117 @@ Namespace Transpose
 			My.Settings.Save()
 
 		End Sub
+
+		Public Function NegativeHarmonyText(input As String, keyIndex As Integer) As String
+			If String.IsNullOrWhiteSpace(input) Then Return input
+
+			Dim tonicPitch As Integer = KeyIndexToPitch(keyIndex)
+			Dim preferFlats As Boolean = (keyIndex <= 6)
+			Dim lines As String() = input.Split(New String() {Environment.NewLine}, StringSplitOptions.None)
+			Dim outLines As New List(Of String)()
+
+			For Each rawLine As String In lines
+				If String.IsNullOrWhiteSpace(rawLine) Then
+					outLines.Add("")
+					Continue For
+				End If
+
+				If rawLine.StartsWith("[") AndAlso rawLine.EndsWith("]") Then
+					outLines.Add(rawLine)
+					Continue For
+				End If
+
+				Dim tokens As String() = Regex.Split(rawLine.Trim(), "\s+")
+				Dim outTokens As New List(Of String)()
+
+				For Each token As String In tokens
+					If token.Length = 0 Then Continue For
+					outTokens.Add(NegativeHarmonyChord(token, tonicPitch, preferFlats))
+				Next
+
+				outLines.Add(String.Join(" ", outTokens))
+			Next
+
+			Return String.Join(Environment.NewLine, outLines)
+		End Function
+
+		Private Function NegativeHarmonyChord(token As String, tonicPitch As Integer, preferFlats As Boolean) As String
+			If String.IsNullOrWhiteSpace(token) Then Return token
+
+			If token.Contains("/") Then
+				Dim slashParts As String() = token.Split("/"c)
+				For i As Integer = 0 To slashParts.Length - 1
+					slashParts(i) = NegativeHarmonySingleChord(slashParts(i), tonicPitch, preferFlats)
+				Next
+				Return String.Join("/", slashParts)
+			End If
+
+			Return NegativeHarmonySingleChord(token, tonicPitch, preferFlats)
+		End Function
+
+		Private Function NegativeHarmonySingleChord(chord As String, tonicPitch As Integer, preferFlats As Boolean) As String
+			Dim rootLen As Integer = GetRootLengthLocal(chord)
+			If rootLen = 0 OrElse chord.Length < rootLen Then Return chord
+
+			Dim root As String = chord.Substring(0, rootLen)
+			root = root.Replace("♯", "#").Replace("♭", "b").Replace("♮", "")
+
+			Dim chordPitch As Integer
+			If Not noteToPitch.TryGetValue(root, chordPitch) Then
+				Return chord
+			End If
+
+			Dim negPitch As Integer = ((2 * tonicPitch) - chordPitch) Mod 12
+			If negPitch < 0 Then negPitch += 12
+
+			Dim negRoot As String = If(preferFlats, flatPitchNames(negPitch), sharpPitchNames(negPitch))
+			negRoot = negRoot.Replace("#", "♯").Replace("b", "♭")
+
+			Dim mods As String = If(chord.Length > rootLen, chord.Substring(rootLen), "")
+			Return negRoot & mods
+		End Function
+
+		Private Function GetRootLengthLocal(chord As String) As Integer
+			If String.IsNullOrEmpty(chord) Then Return 0
+			If chord.Length > 1 Then
+				Dim acc As Char = chord(1)
+				If acc = "#"c OrElse acc = "♯"c OrElse acc = "b"c OrElse acc = "♭"c OrElse acc = "♮"c Then
+					Return 2
+				End If
+			End If
+			Return 1
+		End Function
+
+		Private Function KeyIndexToPitch(keyIndex As Integer) As Integer
+			Select Case keyIndex
+				Case 0, 12 ' Gb / F#
+					Return 6
+				Case 1, 13 ' Db / C#
+					Return 1
+				Case 2 ' Ab
+					Return 8
+				Case 3 ' Eb
+					Return 3
+				Case 4 ' Bb
+					Return 10
+				Case 5 ' F
+					Return 5
+				Case 6 ' C
+					Return 0
+				Case 7 ' G
+					Return 7
+				Case 8 ' D
+					Return 2
+				Case 9 ' A
+					Return 9
+				Case 10 ' E
+					Return 4
+				Case 11 ' B
+					Return 11
+				Case Else
+					Return 0
+			End Select
+		End Function
 
 		Public Shared Function getAOT(source As Form) As Integer
 			Dim tempTop As Integer = Math.Abs(CInt(source.TopMost))
@@ -97,9 +227,6 @@ Namespace Transpose
 			Private Shared ReadOnly rootNotes As String() = {"C", "C#", "Db", "D", "D#", "Eb", "E", "F", "F#", "Gb", "G", "G#", "Ab", "A", "A#", "Bb", "B"}
 			Private Shared ReadOnly noteNums As Integer() = {1, 2, 2, 3, 4, 4, 5, 6, 7, 7, 8, 9, 9, 10, 11, 11, 12}
 
-			Public Shared accidental As String = ""
-			Public Shared quality As String = ""
-
 			Public Property Name As String
 
 			Public Property chordNum As Integer
@@ -110,46 +237,19 @@ Namespace Transpose
 			End Sub
 
 			Private Function chord2Num(chord As String) As Integer
-				Dim tempchord As String = chord
+				If String.IsNullOrWhiteSpace(chord) Then Return 0
 
-				Dim rootNote As String = If(chord.Length > 0, chord(0), "")
+				Dim rootLen As Integer = getRootLength(chord)
+				Dim rootNote As String = chord.Substring(0, rootLen)
+				rootNote = rootNote.Replace("♯", "#").Replace("♭", "b").Replace("♮", "")
 
-				If chord.Length > 1 Then
-					If (chord(1) = "#" Or chord(1) = "♯") Then
-						accidental = "#"
-					ElseIf (chord(1) = "b" Or chord(1) = "♭") Then
-						accidental = "b"
-					ElseIf chord(1) = "♮" Then
-						accidental = ""
-					Else
-						'do nothing
-					End If
-				End If
-
-				quality = getQuality(chord)
 				Dim rootNoteIndex As Integer = Array.IndexOf(rootNotes, rootNote)
 				If rootNoteIndex >= 0 Then
 					Dim noteNumber As Integer = noteNums(rootNoteIndex)
 					Return noteNumber
 				Else
-					Return Nothing
+					Return 0
 				End If
-
-				Return Nothing
-			End Function
-
-			Private Function getQuality(chord As String) As String
-				If chord.Contains("m"c) Then
-					quality = "m"
-				ElseIf chord.Contains("dim") Or chord.Contains("d"c) Then
-					quality = "dim"
-				ElseIf chord.Contains("aug") Or chord.Contains("a"c) Then
-					quality = "aug"
-				ElseIf chord.Contains("sus") Or chord.Contains("s"c) Then
-					quality = "sus"
-				End If
-
-				Return quality
 			End Function
 
 			Friend Function [mod](x As Single, m As Integer) As Single
@@ -159,14 +259,14 @@ Namespace Transpose
 
 			'new_number = (old_number + key_change) mod 12
 			Public Function transpose(chord As String, steps As Integer) As String
+				If chordNum <= 0 Then Return chord
+
 				Dim newNoteNumber As Integer = CInt([mod](chordNum + steps, 12))
 				If newNoteNumber = 0 Then newNoteNumber = 12
 				Dim newRootNote As Integer = newNoteNumber
 				Dim newChord As String = num2Chord(newRootNote)
 				newChord += getMods(chord)
 
-				accidental = ""
-				quality = ""
 				Return newChord
 			End Function
 
@@ -185,14 +285,20 @@ Namespace Transpose
 			End Function
 
 			Private Function getMods(chord As String) As String
-				Dim modifiers As String = ""
+				Dim rootLen As Integer = getRootLength(chord)
+				If chord.Length <= rootLen Then Return ""
+				Return chord.Substring(rootLen)
+			End Function
 
+			Private Function getRootLength(chord As String) As Integer
+				If String.IsNullOrEmpty(chord) Then Return 0
 				If chord.Length > 1 Then
-					If accidental <> "" And accidental.Length < 2 Then modifiers += accidental
-					If quality <> "" And quality.Length < 4 Then modifiers += quality
+					Dim acc As Char = chord(1)
+					If acc = "#"c OrElse acc = "♯"c OrElse acc = "b"c OrElse acc = "♭"c OrElse acc = "♮"c Then
+						Return 2
+					End If
 				End If
-
-				Return modifiers
+				Return 1
 			End Function
 
 		End Class
