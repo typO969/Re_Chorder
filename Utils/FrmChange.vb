@@ -195,4 +195,12 @@ Public Class FrmChange
 		End If
 	End Sub
 
+	Private Sub txtNegInput_Click(sender As Object, e As EventArgs) Handles txtNegInput.Click
+		FixAOTIfNeeded()
+
+		If txtNegInput.Text = "Input Chords for Negative Harmony Here...." Then
+			txtNegInput.Clear()
+		End If
+
+	End Sub
 End Class

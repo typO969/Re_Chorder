@@ -26,6 +26,7 @@ Namespace Transpose
 
 		Private Shared ReadOnly sharpPitchNames As String() = {"C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"}
 		Private Shared ReadOnly flatPitchNames As String() = {"C", "Db", "D", "Eb", "E", "F", "Gb", "G", "Ab", "A", "Bb", "B"}
+		Private Shared ReadOnly circleOfFifthsPitches As Integer() = {6, 1, 8, 3, 10, 5, 0, 7, 2, 9, 4, 11}
 
 		Public Function FontSizer(fSize As Integer) As Integer
 			If fSize < 7 Then
@@ -56,6 +57,7 @@ Namespace Transpose
 			If String.IsNullOrWhiteSpace(input) Then Return input
 
 			Dim tonicPitch As Integer = KeyIndexToPitch(keyIndex)
+			Dim axisRootIndex As Integer = Array.IndexOf(circleOfFifthsPitches, tonicPitch)
 			Dim preferFlats As Boolean = (keyIndex <= 6)
 			Dim lines As String() = input.Split(New String() {Environment.NewLine}, StringSplitOptions.None)
 			Dim outLines As New List(Of String)()
@@ -76,7 +78,7 @@ Namespace Transpose
 
 				For Each token As String In tokens
 					If token.Length = 0 Then Continue For
-					outTokens.Add(NegativeHarmonyChord(token, tonicPitch, preferFlats))
+					outTokens.Add(NegativeHarmonyChord(token, axisRootIndex, preferFlats))
 				Next
 
 				outLines.Add(String.Join(" ", outTokens))
@@ -99,7 +101,7 @@ Namespace Transpose
 			Return NegativeHarmonySingleChord(token, tonicPitch, preferFlats)
 		End Function
 
-		Private Function NegativeHarmonySingleChord(chord As String, tonicPitch As Integer, preferFlats As Boolean) As String
+		Private Function NegativeHarmonySingleChord(chord As String, axisRootIndex As Integer, preferFlats As Boolean) As String
 			Dim rootLen As Integer = GetRootLengthLocal(chord)
 			If rootLen = 0 OrElse chord.Length < rootLen Then Return chord
 
@@ -111,14 +113,48 @@ Namespace Transpose
 				Return chord
 			End If
 
-			Dim negPitch As Integer = ((2 * tonicPitch) - chordPitch) Mod 12
-			If negPitch < 0 Then negPitch += 12
+			Dim chordCircleIndex As Integer = Array.IndexOf(circleOfFifthsPitches, chordPitch)
+			If chordCircleIndex < 0 OrElse axisRootIndex < 0 Then Return chord
+
+			Dim negCircleIndex As Integer = (2 * axisRootIndex + 1 - chordCircleIndex) Mod 12
+			If negCircleIndex < 0 Then negCircleIndex += 12
+			Dim negPitch As Integer = circleOfFifthsPitches(negCircleIndex)
 
 			Dim negRoot As String = If(preferFlats, flatPitchNames(negPitch), sharpPitchNames(negPitch))
 			negRoot = negRoot.Replace("#", "♯").Replace("b", "♭")
 
 			Dim mods As String = If(chord.Length > rootLen, chord.Substring(rootLen), "")
-			Return negRoot & mods
+			Dim flippedMods As String = FlipChordQuality(mods)
+			Return negRoot & flippedMods
+		End Function
+
+		Private Function FlipChordQuality(mods As String) As String
+			If String.IsNullOrEmpty(mods) Then Return "m"
+
+			Dim remaining As String = ""
+			If StartsWithIgnoreCase(mods, "maj7", remaining) Then Return "min(b6)" & remaining
+			If StartsWithIgnoreCase(mods, "m7", remaining) Then Return "Maj6" & remaining
+			If StartsWithIgnoreCase(mods, "min7", remaining) Then Return "Maj6" & remaining
+			If StartsWithIgnoreCase(mods, "maj6", remaining) Then Return "min7" & remaining
+			If StartsWithIgnoreCase(mods, "m6", remaining) Then Return "7" & remaining
+			If StartsWithIgnoreCase(mods, "min6", remaining) Then Return "7" & remaining
+			If StartsWithIgnoreCase(mods, "7", remaining) Then Return "min6" & remaining
+			If StartsWithIgnoreCase(mods, "maj", remaining) Then Return "m" & remaining
+			If StartsWithIgnoreCase(mods, "min", remaining) Then Return remaining
+			If StartsWithIgnoreCase(mods, "m", remaining) Then Return remaining
+			If StartsWithIgnoreCase(mods, "M", remaining) Then Return "m" & remaining
+
+			Return mods
+		End Function
+
+		Private Function StartsWithIgnoreCase(value As String, prefix As String, ByRef remaining As String) As Boolean
+			If value.Length >= prefix.Length AndAlso value.StartsWith(prefix, StringComparison.OrdinalIgnoreCase) Then
+				remaining = value.Substring(prefix.Length)
+				Return True
+			End If
+
+			remaining = value
+			Return False
 		End Function
 
 		Private Function GetRootLengthLocal(chord As String) As Integer

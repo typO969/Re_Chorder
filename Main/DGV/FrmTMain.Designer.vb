@@ -40,6 +40,19 @@ Partial Class FrmTMain
         Dim DataGridViewCellStyle14 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(FrmTMain))
         Me.DgvTall = New System.Windows.Forms.DataGridView()
+        Me.CHORDS = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.KEYS = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.min3RD = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.MAJ3RD = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.PERF5TH = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.dim5TH = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.min2ND = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.MAJ2ND = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.perf4TH = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.min7TH = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.MAJ7TH = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.MAJ6TH = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.min6TH = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.ContextMenuStrip1 = New System.Windows.Forms.ContextMenuStrip(Me.components)
         Me.TsmWide = New System.Windows.Forms.ToolStripMenuItem()
         Me.ToolStripSeparator3 = New System.Windows.Forms.ToolStripSeparator()
@@ -71,19 +84,6 @@ Partial Class FrmTMain
         Me.ToolStripMenuItem8 = New System.Windows.Forms.ToolStripMenuItem()
         Me.ToolStripMenuItem9 = New System.Windows.Forms.ToolStripMenuItem()
         Me.cbMin = New System.Windows.Forms.CheckBox()
-        Me.CHORDS = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.KEYS = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.min3RD = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.MAJ3RD = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.PERF5TH = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.dim5TH = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.min2ND = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.MAJ2ND = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.perf4TH = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.min7TH = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.MAJ7TH = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.MAJ6TH = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.min6TH = New System.Windows.Forms.DataGridViewTextBoxColumn()
         CType(Me.DgvTall, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.ContextMenuStrip1.SuspendLayout()
         Me.fplLBLHolder.SuspendLayout()
@@ -145,277 +145,6 @@ Partial Class FrmTMain
         Me.DgvTall.Size = New System.Drawing.Size(594, 788)
         Me.DgvTall.TabIndex = 3
         '
-        'ContextMenuStrip1
-        '
-        Me.ContextMenuStrip1.ImageScalingSize = New System.Drawing.Size(24, 24)
-        Me.ContextMenuStrip1.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.TsmWide, Me.ToolStripSeparator3, Me.TsmOnTop, Me.TsmSize, Me.TsmSettings, Me.ToolStripSeparator1, Me.TsmChange, Me.TsmGlobes, Me.TsmWheel, Me.ToolStripSeparator2, Me.TsmAbout, Me.TsmExit})
-        Me.ContextMenuStrip1.Name = "ContextMenuStrip1"
-        Me.ContextMenuStrip1.RenderMode = System.Windows.Forms.ToolStripRenderMode.Professional
-        Me.ContextMenuStrip1.ShowCheckMargin = True
-        Me.ContextMenuStrip1.ShowImageMargin = False
-        Me.ContextMenuStrip1.Size = New System.Drawing.Size(215, 310)
-        '
-        'TsmWide
-        '
-        Me.TsmWide.AutoToolTip = True
-        Me.TsmWide.Name = "TsmWide"
-        Me.TsmWide.Size = New System.Drawing.Size(214, 32)
-        Me.TsmWide.Text = "&Wide"
-        Me.TsmWide.ToolTipText = "Change the orientation of the app to wide"
-        '
-        'ToolStripSeparator3
-        '
-        Me.ToolStripSeparator3.Name = "ToolStripSeparator3"
-        Me.ToolStripSeparator3.Size = New System.Drawing.Size(211, 6)
-        '
-        'TsmOnTop
-        '
-        Me.TsmOnTop.AutoToolTip = True
-        Me.TsmOnTop.CheckOnClick = True
-        Me.TsmOnTop.Name = "TsmOnTop"
-        Me.TsmOnTop.Size = New System.Drawing.Size(214, 32)
-        Me.TsmOnTop.Text = "&Always On Top"
-        Me.TsmOnTop.ToolTipText = "Make all the program windows always on top or not."
-        '
-        'TsmSize
-        '
-        Me.TsmSize.AutoToolTip = True
-        Me.TsmSize.Name = "TsmSize"
-        Me.TsmSize.Size = New System.Drawing.Size(214, 32)
-        Me.TsmSize.Text = "Size"
-        Me.TsmSize.ToolTipText = "Make the program windows smaller or larger."
-        '
-        'TsmSettings
-        '
-        Me.TsmSettings.AutoToolTip = True
-        Me.TsmSettings.Name = "TsmSettings"
-        Me.TsmSettings.Size = New System.Drawing.Size(214, 32)
-        Me.TsmSettings.Text = "Settings"
-        Me.TsmSettings.ToolTipText = "Open the program's settings"
-        '
-        'ToolStripSeparator1
-        '
-        Me.ToolStripSeparator1.Name = "ToolStripSeparator1"
-        Me.ToolStripSeparator1.Size = New System.Drawing.Size(211, 6)
-        '
-        'TsmChange
-        '
-        Me.TsmChange.AutoToolTip = True
-        Me.TsmChange.CheckOnClick = True
-        Me.TsmChange.Name = "TsmChange"
-        Me.TsmChange.Size = New System.Drawing.Size(214, 32)
-        Me.TsmChange.Text = "&Transpose..."
-        Me.TsmChange.ToolTipText = "Opens a text-based input system for changing the chords of a song to a different " &
-    "key"
-        '
-        'TsmGlobes
-        '
-        Me.TsmGlobes.AutoToolTip = True
-        Me.TsmGlobes.CheckOnClick = True
-        Me.TsmGlobes.Name = "TsmGlobes"
-        Me.TsmGlobes.Size = New System.Drawing.Size(214, 32)
-        Me.TsmGlobes.Text = "Debug - Globals"
-        '
-        'TsmWheel
-        '
-        Me.TsmWheel.AutoToolTip = True
-        Me.TsmWheel.CheckOnClick = True
-        Me.TsmWheel.Enabled = False
-        Me.TsmWheel.Name = "TsmWheel"
-        Me.TsmWheel.Size = New System.Drawing.Size(214, 32)
-        Me.TsmWheel.Text = "&Co5 Wheel"
-        Me.TsmWheel.ToolTipText = "Opens an interactive Circle of Fifths Wheel."
-        '
-        'ToolStripSeparator2
-        '
-        Me.ToolStripSeparator2.Name = "ToolStripSeparator2"
-        Me.ToolStripSeparator2.Size = New System.Drawing.Size(211, 6)
-        '
-        'TsmAbout
-        '
-        Me.TsmAbout.AutoToolTip = True
-        Me.TsmAbout.Name = "TsmAbout"
-        Me.TsmAbout.Size = New System.Drawing.Size(214, 32)
-        Me.TsmAbout.Text = "About"
-        Me.TsmAbout.ToolTipText = "Misc. program info."
-        '
-        'TsmExit
-        '
-        Me.TsmExit.AutoToolTip = True
-        Me.TsmExit.Name = "TsmExit"
-        Me.TsmExit.Size = New System.Drawing.Size(214, 32)
-        Me.TsmExit.Text = "E&xit"
-        Me.TsmExit.ToolTipText = "Quits the program"
-        '
-        'fplLBLHolder
-        '
-        Me.fplLBLHolder.BackColor = System.Drawing.Color.Transparent
-        Me.fplLBLHolder.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D
-        Me.fplLBLHolder.Controls.Add(Me.rxtHUD1)
-        Me.fplLBLHolder.Controls.Add(Me.rxtHUD2)
-        Me.fplLBLHolder.Location = New System.Drawing.Point(0, 365)
-        Me.fplLBLHolder.Name = "fplLBLHolder"
-        Me.fplLBLHolder.Size = New System.Drawing.Size(537, 28)
-        Me.fplLBLHolder.TabIndex = 11
-        '
-        'rxtHUD1
-        '
-        Me.rxtHUD1.Anchor = System.Windows.Forms.AnchorStyles.Left
-        Me.rxtHUD1.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!)
-        Me.rxtHUD1.LiveSetting = System.Windows.Forms.Automation.AutomationLiveSetting.Polite
-        Me.rxtHUD1.Location = New System.Drawing.Point(1, 0)
-        Me.rxtHUD1.Margin = New System.Windows.Forms.Padding(1, 0, 0, 0)
-        Me.rxtHUD1.MaximumSize = New System.Drawing.Size(115, 26)
-        Me.rxtHUD1.MinimumSize = New System.Drawing.Size(86, 20)
-        Me.rxtHUD1.Name = "rxtHUD1"
-        Me.rxtHUD1.Size = New System.Drawing.Size(115, 26)
-        Me.rxtHUD1.TabIndex = 11
-        Me.rxtHUD1.Text = "SELECTED"
-        Me.rxtHUD1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
-        '
-        'rxtHUD2
-        '
-        Me.rxtHUD2.Anchor = System.Windows.Forms.AnchorStyles.Right
-        Me.rxtHUD2.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.rxtHUD2.Font = New System.Drawing.Font("Arial Narrow", 10.2!)
-        Me.rxtHUD2.LiveSetting = System.Windows.Forms.Automation.AutomationLiveSetting.Assertive
-        Me.rxtHUD2.Location = New System.Drawing.Point(117, 0)
-        Me.rxtHUD2.Margin = New System.Windows.Forms.Padding(1, 0, 0, 0)
-        Me.rxtHUD2.MaximumSize = New System.Drawing.Size(403, 26)
-        Me.rxtHUD2.MinimumSize = New System.Drawing.Size(302, 20)
-        Me.rxtHUD2.Name = "rxtHUD2"
-        Me.rxtHUD2.Padding = New System.Windows.Forms.Padding(1, 0, 0, 0)
-        Me.rxtHUD2.Size = New System.Drawing.Size(403, 26)
-        Me.rxtHUD2.TabIndex = 12
-        Me.rxtHUD2.Text = "Relationship"
-        Me.rxtHUD2.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
-        '
-        'cbMaj
-        '
-        Me.cbMaj.AutoSize = True
-        Me.cbMaj.Location = New System.Drawing.Point(38, 1)
-        Me.cbMaj.Name = "cbMaj"
-        Me.cbMaj.Size = New System.Drawing.Size(42, 21)
-        Me.cbMaj.TabIndex = 12
-        Me.cbMaj.Text = "M"
-        Me.cbMaj.UseVisualStyleBackColor = True
-        '
-        'ContextMenuStrip2
-        '
-        Me.ContextMenuStrip2.ImageScalingSize = New System.Drawing.Size(24, 24)
-        Me.ContextMenuStrip2.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.ToolStripMenuItem1, Me.ToolStripSeparator4, Me.ToolStripMenuItem2, Me.ToolStripMenuItem3, Me.ToolStripMenuItem4, Me.ToolStripSeparator5, Me.ToolStripMenuItem5, Me.ToolStripMenuItem6, Me.ToolStripMenuItem7, Me.ToolStripSeparator6, Me.ToolStripMenuItem8, Me.ToolStripMenuItem9})
-        Me.ContextMenuStrip2.Name = "ContextMenuStrip1"
-        Me.ContextMenuStrip2.RenderMode = System.Windows.Forms.ToolStripRenderMode.Professional
-        Me.ContextMenuStrip2.ShowCheckMargin = True
-        Me.ContextMenuStrip2.ShowImageMargin = False
-        Me.ContextMenuStrip2.Size = New System.Drawing.Size(246, 310)
-        '
-        'ToolStripMenuItem1
-        '
-        Me.ToolStripMenuItem1.AutoToolTip = True
-        Me.ToolStripMenuItem1.Name = "ToolStripMenuItem1"
-        Me.ToolStripMenuItem1.Size = New System.Drawing.Size(245, 32)
-        Me.ToolStripMenuItem1.Text = "&Wide"
-        Me.ToolStripMenuItem1.ToolTipText = "Change the orientation of the app to wide"
-        '
-        'ToolStripSeparator4
-        '
-        Me.ToolStripSeparator4.Name = "ToolStripSeparator4"
-        Me.ToolStripSeparator4.Size = New System.Drawing.Size(242, 6)
-        '
-        'ToolStripMenuItem2
-        '
-        Me.ToolStripMenuItem2.AutoToolTip = True
-        Me.ToolStripMenuItem2.CheckOnClick = True
-        Me.ToolStripMenuItem2.Name = "ToolStripMenuItem2"
-        Me.ToolStripMenuItem2.Size = New System.Drawing.Size(245, 32)
-        Me.ToolStripMenuItem2.Text = "&Always On Top"
-        Me.ToolStripMenuItem2.ToolTipText = "Make all the program windows always on top or not."
-        '
-        'ToolStripMenuItem3
-        '
-        Me.ToolStripMenuItem3.AutoToolTip = True
-        Me.ToolStripMenuItem3.Name = "ToolStripMenuItem3"
-        Me.ToolStripMenuItem3.Size = New System.Drawing.Size(245, 32)
-        Me.ToolStripMenuItem3.Text = "Size"
-        Me.ToolStripMenuItem3.ToolTipText = "Make the program windows smaller or larger."
-        '
-        'ToolStripMenuItem4
-        '
-        Me.ToolStripMenuItem4.AutoToolTip = True
-        Me.ToolStripMenuItem4.Name = "ToolStripMenuItem4"
-        Me.ToolStripMenuItem4.Size = New System.Drawing.Size(245, 32)
-        Me.ToolStripMenuItem4.Text = "Settings"
-        Me.ToolStripMenuItem4.ToolTipText = "Open the program's settings"
-        '
-        'ToolStripSeparator5
-        '
-        Me.ToolStripSeparator5.Name = "ToolStripSeparator5"
-        Me.ToolStripSeparator5.Size = New System.Drawing.Size(242, 6)
-        '
-        'ToolStripMenuItem5
-        '
-        Me.ToolStripMenuItem5.AutoToolTip = True
-        Me.ToolStripMenuItem5.CheckOnClick = True
-        Me.ToolStripMenuItem5.Name = "ToolStripMenuItem5"
-        Me.ToolStripMenuItem5.Size = New System.Drawing.Size(245, 32)
-        Me.ToolStripMenuItem5.Text = "&Transpose..."
-        Me.ToolStripMenuItem5.ToolTipText = "Opens a text-based input system for changing the chords of a song to a different " &
-    "key"
-        '
-        'ToolStripMenuItem6
-        '
-        Me.ToolStripMenuItem6.AutoToolTip = True
-        Me.ToolStripMenuItem6.CheckOnClick = True
-        Me.ToolStripMenuItem6.Enabled = False
-        Me.ToolStripMenuItem6.Name = "ToolStripMenuItem6"
-        Me.ToolStripMenuItem6.Size = New System.Drawing.Size(245, 32)
-        Me.ToolStripMenuItem6.Text = "Negative Harmony..."
-        Me.ToolStripMenuItem6.ToolTipText = "Opens a text-based input system for translating the chords of a song to their neg" &
-    "ative mirrors."
-        '
-        'ToolStripMenuItem7
-        '
-        Me.ToolStripMenuItem7.AutoToolTip = True
-        Me.ToolStripMenuItem7.CheckOnClick = True
-        Me.ToolStripMenuItem7.Enabled = False
-        Me.ToolStripMenuItem7.Name = "ToolStripMenuItem7"
-        Me.ToolStripMenuItem7.Size = New System.Drawing.Size(245, 32)
-        Me.ToolStripMenuItem7.Text = "&Co5 Wheel"
-        Me.ToolStripMenuItem7.ToolTipText = "Opens an interactive Circle of Fifths Wheel."
-        '
-        'ToolStripSeparator6
-        '
-        Me.ToolStripSeparator6.Name = "ToolStripSeparator6"
-        Me.ToolStripSeparator6.Size = New System.Drawing.Size(242, 6)
-        '
-        'ToolStripMenuItem8
-        '
-        Me.ToolStripMenuItem8.AutoToolTip = True
-        Me.ToolStripMenuItem8.Name = "ToolStripMenuItem8"
-        Me.ToolStripMenuItem8.Size = New System.Drawing.Size(245, 32)
-        Me.ToolStripMenuItem8.Text = "About"
-        Me.ToolStripMenuItem8.ToolTipText = "Misc. program info."
-        '
-        'ToolStripMenuItem9
-        '
-        Me.ToolStripMenuItem9.AutoToolTip = True
-        Me.ToolStripMenuItem9.Name = "ToolStripMenuItem9"
-        Me.ToolStripMenuItem9.Size = New System.Drawing.Size(245, 32)
-        Me.ToolStripMenuItem9.Text = "E&xit"
-        Me.ToolStripMenuItem9.ToolTipText = "Quits the program"
-        '
-        'cbMin
-        '
-        Me.cbMin.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
-        Me.cbMin.AutoSize = True
-        Me.cbMin.Location = New System.Drawing.Point(47, 823)
-        Me.cbMin.Name = "cbMin"
-        Me.cbMin.Size = New System.Drawing.Size(41, 21)
-        Me.cbMin.TabIndex = 13
-        Me.cbMin.Text = "m"
-        Me.cbMin.UseVisualStyleBackColor = True
-        '
         'CHORDS
         '
         DataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter
@@ -451,6 +180,7 @@ Partial Class FrmTMain
         Me.KEYS.FillWeight = 80.0!
         Me.KEYS.HeaderText = "→"
         Me.KEYS.MaxInputLength = 10
+        Me.KEYS.MinimumWidth = 6
         Me.KEYS.Name = "KEYS"
         Me.KEYS.ReadOnly = True
         Me.KEYS.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable
@@ -666,6 +396,277 @@ Partial Class FrmTMain
         Me.min6TH.ReadOnly = True
         Me.min6TH.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable
         Me.min6TH.ToolTipText = "minor 6ths"
+        '
+        'ContextMenuStrip1
+        '
+        Me.ContextMenuStrip1.ImageScalingSize = New System.Drawing.Size(24, 24)
+        Me.ContextMenuStrip1.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.TsmWide, Me.ToolStripSeparator3, Me.TsmOnTop, Me.TsmSize, Me.TsmSettings, Me.ToolStripSeparator1, Me.TsmChange, Me.TsmGlobes, Me.TsmWheel, Me.ToolStripSeparator2, Me.TsmAbout, Me.TsmExit})
+        Me.ContextMenuStrip1.Name = "ContextMenuStrip1"
+        Me.ContextMenuStrip1.RenderMode = System.Windows.Forms.ToolStripRenderMode.Professional
+        Me.ContextMenuStrip1.ShowCheckMargin = True
+        Me.ContextMenuStrip1.ShowImageMargin = False
+        Me.ContextMenuStrip1.Size = New System.Drawing.Size(211, 266)
+        '
+        'TsmWide
+        '
+        Me.TsmWide.AutoToolTip = True
+        Me.TsmWide.Name = "TsmWide"
+        Me.TsmWide.Size = New System.Drawing.Size(210, 24)
+        Me.TsmWide.Text = "&Wide"
+        Me.TsmWide.ToolTipText = "Change the orientation of the app to wide"
+        '
+        'ToolStripSeparator3
+        '
+        Me.ToolStripSeparator3.Name = "ToolStripSeparator3"
+        Me.ToolStripSeparator3.Size = New System.Drawing.Size(207, 6)
+        '
+        'TsmOnTop
+        '
+        Me.TsmOnTop.AutoToolTip = True
+        Me.TsmOnTop.CheckOnClick = True
+        Me.TsmOnTop.Name = "TsmOnTop"
+        Me.TsmOnTop.Size = New System.Drawing.Size(210, 24)
+        Me.TsmOnTop.Text = "&Always On Top"
+        Me.TsmOnTop.ToolTipText = "Make all the program windows always on top or not."
+        '
+        'TsmSize
+        '
+        Me.TsmSize.AutoToolTip = True
+        Me.TsmSize.Name = "TsmSize"
+        Me.TsmSize.Size = New System.Drawing.Size(210, 24)
+        Me.TsmSize.Text = "Size"
+        Me.TsmSize.ToolTipText = "Make the program windows smaller or larger."
+        '
+        'TsmSettings
+        '
+        Me.TsmSettings.AutoToolTip = True
+        Me.TsmSettings.Name = "TsmSettings"
+        Me.TsmSettings.Size = New System.Drawing.Size(210, 24)
+        Me.TsmSettings.Text = "Settings"
+        Me.TsmSettings.ToolTipText = "Open the program's settings"
+        '
+        'ToolStripSeparator1
+        '
+        Me.ToolStripSeparator1.Name = "ToolStripSeparator1"
+        Me.ToolStripSeparator1.Size = New System.Drawing.Size(207, 6)
+        '
+        'TsmChange
+        '
+        Me.TsmChange.AutoToolTip = True
+        Me.TsmChange.CheckOnClick = True
+        Me.TsmChange.Name = "TsmChange"
+        Me.TsmChange.Size = New System.Drawing.Size(210, 24)
+        Me.TsmChange.Text = "&Chord Tools..."
+        Me.TsmChange.ToolTipText = "Opens a suite of chord tools like transposing, harmonics, melodies, and progressi" &
+    "ons"
+        '
+        'TsmGlobes
+        '
+        Me.TsmGlobes.AutoToolTip = True
+        Me.TsmGlobes.CheckOnClick = True
+        Me.TsmGlobes.Name = "TsmGlobes"
+        Me.TsmGlobes.Size = New System.Drawing.Size(210, 24)
+        Me.TsmGlobes.Text = "Debug - Globals"
+        '
+        'TsmWheel
+        '
+        Me.TsmWheel.AutoToolTip = True
+        Me.TsmWheel.CheckOnClick = True
+        Me.TsmWheel.Enabled = False
+        Me.TsmWheel.Name = "TsmWheel"
+        Me.TsmWheel.Size = New System.Drawing.Size(210, 24)
+        Me.TsmWheel.Text = "&Co5 Wheel"
+        Me.TsmWheel.ToolTipText = "Opens an interactive Circle of Fifths Wheel."
+        '
+        'ToolStripSeparator2
+        '
+        Me.ToolStripSeparator2.Name = "ToolStripSeparator2"
+        Me.ToolStripSeparator2.Size = New System.Drawing.Size(207, 6)
+        '
+        'TsmAbout
+        '
+        Me.TsmAbout.AutoToolTip = True
+        Me.TsmAbout.Name = "TsmAbout"
+        Me.TsmAbout.Size = New System.Drawing.Size(210, 24)
+        Me.TsmAbout.Text = "About"
+        Me.TsmAbout.ToolTipText = "Misc. program info."
+        '
+        'TsmExit
+        '
+        Me.TsmExit.AutoToolTip = True
+        Me.TsmExit.Name = "TsmExit"
+        Me.TsmExit.Size = New System.Drawing.Size(210, 24)
+        Me.TsmExit.Text = "E&xit"
+        Me.TsmExit.ToolTipText = "Quits the program"
+        '
+        'fplLBLHolder
+        '
+        Me.fplLBLHolder.BackColor = System.Drawing.Color.Transparent
+        Me.fplLBLHolder.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D
+        Me.fplLBLHolder.Controls.Add(Me.rxtHUD1)
+        Me.fplLBLHolder.Controls.Add(Me.rxtHUD2)
+        Me.fplLBLHolder.Location = New System.Drawing.Point(0, 365)
+        Me.fplLBLHolder.Name = "fplLBLHolder"
+        Me.fplLBLHolder.Size = New System.Drawing.Size(537, 28)
+        Me.fplLBLHolder.TabIndex = 11
+        '
+        'rxtHUD1
+        '
+        Me.rxtHUD1.Anchor = System.Windows.Forms.AnchorStyles.Left
+        Me.rxtHUD1.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!)
+        Me.rxtHUD1.LiveSetting = System.Windows.Forms.Automation.AutomationLiveSetting.Polite
+        Me.rxtHUD1.Location = New System.Drawing.Point(1, 0)
+        Me.rxtHUD1.Margin = New System.Windows.Forms.Padding(1, 0, 0, 0)
+        Me.rxtHUD1.MaximumSize = New System.Drawing.Size(115, 26)
+        Me.rxtHUD1.MinimumSize = New System.Drawing.Size(86, 20)
+        Me.rxtHUD1.Name = "rxtHUD1"
+        Me.rxtHUD1.Size = New System.Drawing.Size(115, 26)
+        Me.rxtHUD1.TabIndex = 11
+        Me.rxtHUD1.Text = "SELECTED"
+        Me.rxtHUD1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
+        '
+        'rxtHUD2
+        '
+        Me.rxtHUD2.Anchor = System.Windows.Forms.AnchorStyles.Right
+        Me.rxtHUD2.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.rxtHUD2.Font = New System.Drawing.Font("Arial Narrow", 10.2!)
+        Me.rxtHUD2.LiveSetting = System.Windows.Forms.Automation.AutomationLiveSetting.Assertive
+        Me.rxtHUD2.Location = New System.Drawing.Point(117, 0)
+        Me.rxtHUD2.Margin = New System.Windows.Forms.Padding(1, 0, 0, 0)
+        Me.rxtHUD2.MaximumSize = New System.Drawing.Size(403, 26)
+        Me.rxtHUD2.MinimumSize = New System.Drawing.Size(302, 20)
+        Me.rxtHUD2.Name = "rxtHUD2"
+        Me.rxtHUD2.Padding = New System.Windows.Forms.Padding(1, 0, 0, 0)
+        Me.rxtHUD2.Size = New System.Drawing.Size(403, 26)
+        Me.rxtHUD2.TabIndex = 12
+        Me.rxtHUD2.Text = "Relationship"
+        Me.rxtHUD2.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
+        '
+        'cbMaj
+        '
+        Me.cbMaj.AutoSize = True
+        Me.cbMaj.Location = New System.Drawing.Point(38, 1)
+        Me.cbMaj.Name = "cbMaj"
+        Me.cbMaj.Size = New System.Drawing.Size(40, 20)
+        Me.cbMaj.TabIndex = 12
+        Me.cbMaj.Text = "M"
+        Me.cbMaj.UseVisualStyleBackColor = True
+        '
+        'ContextMenuStrip2
+        '
+        Me.ContextMenuStrip2.ImageScalingSize = New System.Drawing.Size(24, 24)
+        Me.ContextMenuStrip2.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.ToolStripMenuItem1, Me.ToolStripSeparator4, Me.ToolStripMenuItem2, Me.ToolStripMenuItem3, Me.ToolStripMenuItem4, Me.ToolStripSeparator5, Me.ToolStripMenuItem5, Me.ToolStripMenuItem6, Me.ToolStripMenuItem7, Me.ToolStripSeparator6, Me.ToolStripMenuItem8, Me.ToolStripMenuItem9})
+        Me.ContextMenuStrip2.Name = "ContextMenuStrip1"
+        Me.ContextMenuStrip2.RenderMode = System.Windows.Forms.ToolStripRenderMode.Professional
+        Me.ContextMenuStrip2.ShowCheckMargin = True
+        Me.ContextMenuStrip2.ShowImageMargin = False
+        Me.ContextMenuStrip2.Size = New System.Drawing.Size(213, 238)
+        '
+        'ToolStripMenuItem1
+        '
+        Me.ToolStripMenuItem1.AutoToolTip = True
+        Me.ToolStripMenuItem1.Name = "ToolStripMenuItem1"
+        Me.ToolStripMenuItem1.Size = New System.Drawing.Size(212, 24)
+        Me.ToolStripMenuItem1.Text = "&Wide"
+        Me.ToolStripMenuItem1.ToolTipText = "Change the orientation of the app to wide"
+        '
+        'ToolStripSeparator4
+        '
+        Me.ToolStripSeparator4.Name = "ToolStripSeparator4"
+        Me.ToolStripSeparator4.Size = New System.Drawing.Size(209, 6)
+        '
+        'ToolStripMenuItem2
+        '
+        Me.ToolStripMenuItem2.AutoToolTip = True
+        Me.ToolStripMenuItem2.CheckOnClick = True
+        Me.ToolStripMenuItem2.Name = "ToolStripMenuItem2"
+        Me.ToolStripMenuItem2.Size = New System.Drawing.Size(212, 24)
+        Me.ToolStripMenuItem2.Text = "&Always On Top"
+        Me.ToolStripMenuItem2.ToolTipText = "Make all the program windows always on top or not."
+        '
+        'ToolStripMenuItem3
+        '
+        Me.ToolStripMenuItem3.AutoToolTip = True
+        Me.ToolStripMenuItem3.Name = "ToolStripMenuItem3"
+        Me.ToolStripMenuItem3.Size = New System.Drawing.Size(212, 24)
+        Me.ToolStripMenuItem3.Text = "Size"
+        Me.ToolStripMenuItem3.ToolTipText = "Make the program windows smaller or larger."
+        '
+        'ToolStripMenuItem4
+        '
+        Me.ToolStripMenuItem4.AutoToolTip = True
+        Me.ToolStripMenuItem4.Name = "ToolStripMenuItem4"
+        Me.ToolStripMenuItem4.Size = New System.Drawing.Size(212, 24)
+        Me.ToolStripMenuItem4.Text = "Settings"
+        Me.ToolStripMenuItem4.ToolTipText = "Open the program's settings"
+        '
+        'ToolStripSeparator5
+        '
+        Me.ToolStripSeparator5.Name = "ToolStripSeparator5"
+        Me.ToolStripSeparator5.Size = New System.Drawing.Size(209, 6)
+        '
+        'ToolStripMenuItem5
+        '
+        Me.ToolStripMenuItem5.AutoToolTip = True
+        Me.ToolStripMenuItem5.CheckOnClick = True
+        Me.ToolStripMenuItem5.Name = "ToolStripMenuItem5"
+        Me.ToolStripMenuItem5.Size = New System.Drawing.Size(212, 24)
+        Me.ToolStripMenuItem5.Text = "&Transpose..."
+        Me.ToolStripMenuItem5.ToolTipText = "Opens a text-based input system for changing the chords of a song to a different " &
+    "key"
+        '
+        'ToolStripMenuItem6
+        '
+        Me.ToolStripMenuItem6.AutoToolTip = True
+        Me.ToolStripMenuItem6.CheckOnClick = True
+        Me.ToolStripMenuItem6.Enabled = False
+        Me.ToolStripMenuItem6.Name = "ToolStripMenuItem6"
+        Me.ToolStripMenuItem6.Size = New System.Drawing.Size(212, 24)
+        Me.ToolStripMenuItem6.Text = "Negative Harmony..."
+        Me.ToolStripMenuItem6.ToolTipText = "Opens a text-based input system for translating the chords of a song to their neg" &
+    "ative mirrors."
+        '
+        'ToolStripMenuItem7
+        '
+        Me.ToolStripMenuItem7.AutoToolTip = True
+        Me.ToolStripMenuItem7.CheckOnClick = True
+        Me.ToolStripMenuItem7.Enabled = False
+        Me.ToolStripMenuItem7.Name = "ToolStripMenuItem7"
+        Me.ToolStripMenuItem7.Size = New System.Drawing.Size(212, 24)
+        Me.ToolStripMenuItem7.Text = "&Co5 Wheel"
+        Me.ToolStripMenuItem7.ToolTipText = "Opens an interactive Circle of Fifths Wheel."
+        '
+        'ToolStripSeparator6
+        '
+        Me.ToolStripSeparator6.Name = "ToolStripSeparator6"
+        Me.ToolStripSeparator6.Size = New System.Drawing.Size(209, 6)
+        '
+        'ToolStripMenuItem8
+        '
+        Me.ToolStripMenuItem8.AutoToolTip = True
+        Me.ToolStripMenuItem8.Name = "ToolStripMenuItem8"
+        Me.ToolStripMenuItem8.Size = New System.Drawing.Size(212, 24)
+        Me.ToolStripMenuItem8.Text = "About"
+        Me.ToolStripMenuItem8.ToolTipText = "Misc. program info."
+        '
+        'ToolStripMenuItem9
+        '
+        Me.ToolStripMenuItem9.AutoToolTip = True
+        Me.ToolStripMenuItem9.Name = "ToolStripMenuItem9"
+        Me.ToolStripMenuItem9.Size = New System.Drawing.Size(212, 24)
+        Me.ToolStripMenuItem9.Text = "E&xit"
+        Me.ToolStripMenuItem9.ToolTipText = "Quits the program"
+        '
+        'cbMin
+        '
+        Me.cbMin.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
+        Me.cbMin.AutoSize = True
+        Me.cbMin.Location = New System.Drawing.Point(47, 824)
+        Me.cbMin.Name = "cbMin"
+        Me.cbMin.Size = New System.Drawing.Size(40, 20)
+        Me.cbMin.TabIndex = 13
+        Me.cbMin.Text = "m"
+        Me.cbMin.UseVisualStyleBackColor = True
         '
         'FrmTMain
         '
