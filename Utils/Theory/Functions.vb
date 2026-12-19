@@ -340,4 +340,23 @@ Namespace Transpose
 		End Class
 
 	End Class
+
+	Public Class ClickFilter
+		Implements IMessageFilter
+
+		Public Function PreFilterMessage(ByRef m As Message) As Boolean Implements IMessageFilter.PreFilterMessage
+			Const WM_LBUTTONDOWN As Integer = &H201
+			Const WM_RBUTTONDOWN As Integer = &H204
+			'Const WM_MBUTTONDOWN As Integer = &H207
+
+			If m.Msg = WM_LBUTTONDOWN OrElse m.Msg = WM_RBUTTONDOWN Then 'OrElse m.Msg = WM_MBUTTONDOWN Then
+				' Click detected inside the app
+				Debug.WriteLine("Mouse click detected")
+			End If
+
+			Return False ' do not swallow the event
+		End Function
+
+	End Class
+
 End Namespace

@@ -405,27 +405,27 @@ Partial Class FrmTMain
         Me.ContextMenuStrip1.RenderMode = System.Windows.Forms.ToolStripRenderMode.Professional
         Me.ContextMenuStrip1.ShowCheckMargin = True
         Me.ContextMenuStrip1.ShowImageMargin = False
-        Me.ContextMenuStrip1.Size = New System.Drawing.Size(211, 266)
+        Me.ContextMenuStrip1.Size = New System.Drawing.Size(188, 238)
         '
         'TsmWide
         '
         Me.TsmWide.AutoToolTip = True
         Me.TsmWide.Name = "TsmWide"
-        Me.TsmWide.Size = New System.Drawing.Size(210, 24)
+        Me.TsmWide.Size = New System.Drawing.Size(187, 24)
         Me.TsmWide.Text = "&Wide"
         Me.TsmWide.ToolTipText = "Change the orientation of the app to wide"
         '
         'ToolStripSeparator3
         '
         Me.ToolStripSeparator3.Name = "ToolStripSeparator3"
-        Me.ToolStripSeparator3.Size = New System.Drawing.Size(207, 6)
+        Me.ToolStripSeparator3.Size = New System.Drawing.Size(184, 6)
         '
         'TsmOnTop
         '
         Me.TsmOnTop.AutoToolTip = True
         Me.TsmOnTop.CheckOnClick = True
         Me.TsmOnTop.Name = "TsmOnTop"
-        Me.TsmOnTop.Size = New System.Drawing.Size(210, 24)
+        Me.TsmOnTop.Size = New System.Drawing.Size(187, 24)
         Me.TsmOnTop.Text = "&Always On Top"
         Me.TsmOnTop.ToolTipText = "Make all the program windows always on top or not."
         '
@@ -433,7 +433,7 @@ Partial Class FrmTMain
         '
         Me.TsmSize.AutoToolTip = True
         Me.TsmSize.Name = "TsmSize"
-        Me.TsmSize.Size = New System.Drawing.Size(210, 24)
+        Me.TsmSize.Size = New System.Drawing.Size(187, 24)
         Me.TsmSize.Text = "Size"
         Me.TsmSize.ToolTipText = "Make the program windows smaller or larger."
         '
@@ -441,21 +441,21 @@ Partial Class FrmTMain
         '
         Me.TsmSettings.AutoToolTip = True
         Me.TsmSettings.Name = "TsmSettings"
-        Me.TsmSettings.Size = New System.Drawing.Size(210, 24)
+        Me.TsmSettings.Size = New System.Drawing.Size(187, 24)
         Me.TsmSettings.Text = "Settings"
         Me.TsmSettings.ToolTipText = "Open the program's settings"
         '
         'ToolStripSeparator1
         '
         Me.ToolStripSeparator1.Name = "ToolStripSeparator1"
-        Me.ToolStripSeparator1.Size = New System.Drawing.Size(207, 6)
+        Me.ToolStripSeparator1.Size = New System.Drawing.Size(184, 6)
         '
         'TsmChange
         '
         Me.TsmChange.AutoToolTip = True
         Me.TsmChange.CheckOnClick = True
         Me.TsmChange.Name = "TsmChange"
-        Me.TsmChange.Size = New System.Drawing.Size(210, 24)
+        Me.TsmChange.Size = New System.Drawing.Size(187, 24)
         Me.TsmChange.Text = "&Chord Tools..."
         Me.TsmChange.ToolTipText = "Opens a suite of chord tools like transposing, harmonics, melodies, and progressi" &
     "ons"
@@ -465,7 +465,7 @@ Partial Class FrmTMain
         Me.TsmGlobes.AutoToolTip = True
         Me.TsmGlobes.CheckOnClick = True
         Me.TsmGlobes.Name = "TsmGlobes"
-        Me.TsmGlobes.Size = New System.Drawing.Size(210, 24)
+        Me.TsmGlobes.Size = New System.Drawing.Size(187, 24)
         Me.TsmGlobes.Text = "Debug - Globals"
         '
         'TsmWheel
@@ -474,20 +474,20 @@ Partial Class FrmTMain
         Me.TsmWheel.CheckOnClick = True
         Me.TsmWheel.Enabled = False
         Me.TsmWheel.Name = "TsmWheel"
-        Me.TsmWheel.Size = New System.Drawing.Size(210, 24)
+        Me.TsmWheel.Size = New System.Drawing.Size(187, 24)
         Me.TsmWheel.Text = "&Co5 Wheel"
         Me.TsmWheel.ToolTipText = "Opens an interactive Circle of Fifths Wheel."
         '
         'ToolStripSeparator2
         '
         Me.ToolStripSeparator2.Name = "ToolStripSeparator2"
-        Me.ToolStripSeparator2.Size = New System.Drawing.Size(207, 6)
+        Me.ToolStripSeparator2.Size = New System.Drawing.Size(184, 6)
         '
         'TsmAbout
         '
         Me.TsmAbout.AutoToolTip = True
         Me.TsmAbout.Name = "TsmAbout"
-        Me.TsmAbout.Size = New System.Drawing.Size(210, 24)
+        Me.TsmAbout.Size = New System.Drawing.Size(187, 24)
         Me.TsmAbout.Text = "About"
         Me.TsmAbout.ToolTipText = "Misc. program info."
         '
@@ -495,7 +495,7 @@ Partial Class FrmTMain
         '
         Me.TsmExit.AutoToolTip = True
         Me.TsmExit.Name = "TsmExit"
-        Me.TsmExit.Size = New System.Drawing.Size(210, 24)
+        Me.TsmExit.Size = New System.Drawing.Size(187, 24)
         Me.TsmExit.Text = "E&xit"
         Me.TsmExit.ToolTipText = "Quits the program"
         '

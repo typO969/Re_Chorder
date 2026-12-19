@@ -14,7 +14,9 @@ Public Class FrmChange
 	'dictsKeys_Load()
 	Private ReadOnly transposeFn As New Functions()
 	Private ReadOnly appErrs As New vErrors()
+	Public Shared timerCounts As Integer = 0
 
+	Private _filter As New ClickFilter()
 
 	Private Sub FrmChange_Load(sender As Object, e As EventArgs) Handles MyBase.Load
 
@@ -23,6 +25,11 @@ Public Class FrmChange
 		StartPosition = FormStartPosition.Manual
 		Location = New Point(CInt(FrmTMain.Location.X - frmChWidth), FrmTMain.Location.Y)
 		Size = New Size(CInt(frmChWidth), FrmTMain.Height)
+
+		Application.AddMessageFilter(_filter)
+
+		AddHandler tmrUpdate.Tick, AddressOf TmrUpdate_Tick
+		tmrUpdate.Enabled = False
 
 		'GroupBox1.Left = 5
 		'GroupBox1.Top = 5
@@ -45,6 +52,9 @@ Public Class FrmChange
 		'cmbOutKey.Width = GroupBox2.Width - 16
 		'txtOutput.Width = GroupBox2.Width - 16
 		'ButChange.Width = GroupBox2.Width - 16
+
+		ButProg.Text = "Display Progression"
+		lblSelKey.Text = "(No Key Selected, Choose from Grid)"
 
 		cmbInputKey.Anchor = AnchorStyles.Left Or AnchorStyles.Top Or AnchorStyles.Right
 		txtInput.Anchor = AnchorStyles.Left Or AnchorStyles.Top Or AnchorStyles.Right Or AnchorStyles.Bottom
@@ -203,4 +213,69 @@ Public Class FrmChange
 		End If
 
 	End Sub
+
+	Private Sub FrmChange_MouseEnter(sender As Object, e As EventArgs) Handles Me.MouseEnter
+		tmrUpdate.Stop()
+		tmrUpdate.Enabled = False
+
+		tmrUpdate.Interval = 1000
+		timerCounts = 0
+	End Sub
+
+	Private Sub FrmChange_MouseLeave(sender As Object, e As EventArgs) Handles Me.MouseLeave
+		tmrUpdate.Interval = 1000
+		timerCounts = 0
+		tmrUpdate.Enabled = True
+
+		tmrUpdate.Start()
+	End Sub
+
+	Private Sub TmrUpdate_Tick(sender As Object, e As EventArgs) Handles tmrUpdate.Tick
+		timerCounts += 1
+
+		If timerCounts >= 5 Then
+			tmrUpdate.Interval = 2500
+
+			If timerCounts = 8 Then
+				tmrUpdate.Interval = 5000
+			End If
+
+		ElseIf timerCounts > 10 Then
+			tmrUpdate.Interval = 10000
+
+		End If
+
+		If World.vMain.selKey <> "" Then
+            lblSelKey.Text = World.vMain.selKey
+        Else
+            lblSelKey.Text = "(No Key Selected, Choose from Grid)"
+        End If
+	End Sub
+
+	Private Sub ButProg_Click(sender As Object, e As EventArgs) Handles ButProg.Click
+
+		If lblSelKey.Text = "(No Key Selected, Choose from Grid)" Then
+			MsgBox("Error " & appErrs.err_NAME & appErrs.err_CODE.ToString() & ": No key selected. Please select a key from the 2nd column of the grid to display a progression.")
+
+			Exit Sub
+
+		End If
+
+	End Sub
+
+    Private Sub TabControl1_TabIndexChanged(sender As Object, e As EventArgs) Handles TabControl1.TabIndexChanged
+
+		If TabControl1.SelectedIndex <> 2 Then
+			' User switched to other tab, stop the timer
+			tmrUpdate.Stop()
+			tmrUpdate.Enabled = False
+		Else
+			' User switched to prog tab, start the timer
+			tmrUpdate.Interval = 1000
+            timerCounts = 0
+            tmrUpdate.Enabled = True
+            tmrUpdate.Start()
+        End If
+    End Sub
+
 End Class
